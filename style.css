@@ -1,0 +1,252 @@
+/* Custom properties for colors (Unchanged) */
+:root {
+    --bg-color: #f7f7f7;
+    --primary-color: #9f7e8a;
+    --secondary-color: #c9a4ae;
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --font-elegant: 'Cormorant Garamond', serif;
+    --font-handwritten: 'Parisienne', cursive;
+}
+
+/* Import fonts (Unchanged) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Parisienne&display=swap');
+
+/* Base Styles (Unchanged) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-elegant);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    text-align: center;
+    position: relative; /* Needed for heart animation container */
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    z-index: 10; /* Ensure content is above hearts */
+    position: relative;
+}
+
+/* --- JS ANIMATION STYLES --- */
+
+/* Initial state of the main title before JavaScript reveals it */
+.main-title.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Transition for the title reveal */
+.main-title {
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+
+/* Styling for the falling heart particles */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to pass through */
+    z-index: 5;
+    overflow: hidden;
+}
+
+.heart-particle {
+    position: absolute;
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+/* Keyframe for the falling animation */
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.1;
+    }
+}
+
+/* --- INTRO/HEADER STYLING (Rest is mostly unchanged) --- */
+.intro-box {
+    background-color: var(--text-light);
+    padding: 80px 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.top-icon {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.greeting {
+    font-family: var(--font-elegant);
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-family: var(--font-elegant);
+    font-size: 4rem;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+
+.main-message {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin: 0 auto 40px;
+    max-width: 700px;
+}
+
+.scroll-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.scroll-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(159, 126, 138, 0.4);
+}
+
+/* --- MEMORIES SECTION (Unchanged) --- */
+.memories-section {
+    padding: 40px 0 80px;
+}
+
+.memories-section h2 {
+    font-family: var(--font-handwritten);
+    color: var(--primary-color);
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.memory-card {
+    width: 300px;
+    background-color: var(--text-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-image-placeholder {
+    height: 200px;
+    background-color: var(--secondary-color);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.memory-card h4 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.memory-card p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* --- CLOSING SECTION (Unchanged) --- */
+.closing-section {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 60px 40px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.closing-title {
+    font-family: var(--font-elegant);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.closing-text {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.signature-line {
+    font-family: var(--font-handwritten);
+    font-size: 2.5rem;
+    margin-top: 30px;
+}
+
+.closing-heart {
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    font-size: 8rem;
+    color: rgba(255, 255, 255, 0.15);
+    z-index: 0;
+}
+
+/* --- Animations (Unchanged) --- */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* --- Mobile Responsiveness (Unchanged) --- */
+@media (max-width: 768px) {
+    .main-title { font-size: 3rem; }
+    .memories-section h2, .closing-title { font-size: 2rem; }
+    .memory-card { width: 90%; max-width: 350px; }
+    .closing-heart { font-size: 6rem; }
+}
